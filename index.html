@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Roti Lezat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav aria-label="Main Navigation">
+            <a href="index.html" class="logo">Toko Roti Lezat</a>
+            <ul class="nav-links">
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#tentang">Tentang Kami</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li class="keranjang-icon" role="button" aria-label="Keranjang Belanja">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="keranjang-jumlah" class="badge">0</span>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="hero">
+            <h1>Selamat Datang di Toko Roti Lezat</h1>
+            <p>Nikmati kebahagiaan dalam setiap gigitan.</p>
+            <a href="#produk" class="btn btn-primary">Jelajahi Produk Kami</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="produk">
+            <h2>Produk Unggulan Kami</h2>
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="manis">Roti Manis</button>
+                <button class="filter-btn" data-filter="gandum">Roti Gandum</button>
+                <button class="filter-btn" data-filter="kue">Kue</button>
+            </div>
+            <div class="produk-grid">
+                <div class="skeleton-item">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-info">
+                        <div class="skeleton-line-title"></div>
+                        <div class="skeleton-line-price"></div>
+                        <div class="skeleton-line-button"></div>
+                        <div class="skeleton-line-button"></div>
+                    </div>
+                </div>
+                <div class="skeleton-item">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-info">
+                        <div class="skeleton-line-title"></div>
+                        <div class="skeleton-line-price"></div>
+                        <div class="skeleton-line-button"></div>
+                        <div class="skeleton-line-button"></div>
+                    </div>
+                </div>
+                <div class="skeleton-item">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-info">
+                        <div class="skeleton-line-title"></div>
+                        <div class="skeleton-line-price"></div>
+                        <div class="skeleton-line-button"></div>
+                        <div class="skeleton-line-button"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tentang">
+            <h2>Tentang Kami</h2>
+            <div class="tentang-konten">
+                <img src="https://images.unsplash.com/photo-1542838118-a681d45963fe?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb" alt="Toko Roti Lezat" loading="lazy">
+                <p>Toko Roti Lezat didirikan dengan satu tujuan: menyajikan roti dengan cinta dan bahan-bahan terbaik. Kami percaya bahwa roti bukan hanya makanan, tapi juga kenangan. Setiap adonan kami dibuat dengan sepenuh hati, menghasilkan aroma dan rasa yang tak terlupakan.</p>
+            </div>
+        </section>
+
+        <section id="kontak">
+            <h2>Hubungi Kami</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="nama">Nama Anda</label>
+                    <input type="text" id="nama" name="nama" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Anda</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="pesan">Pesan Anda</label>
+                    <textarea id="pesan" name="pesan" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+            </form>
+        </section>
+    </main>
+
+<footer>
+    <div class="social-icons">
+        <a href="https://www.tiktok.com/@yourprofile" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.instagram.com/yourprofile" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/channel/yourchannel" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2025 Toko Roti Lezat. Semua hak cipta dilindungi.</p>
+</footer>
+
+    <div id="toast-container"></div>
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="cart-modal">&times;</span>
+            <h3>Keranjang Belanja</h3>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <p>Total: <span id="cart-total-price">Rp 0</span></p>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary">Checkout</button>
+        </div>
+    </div>
+
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="review-modal">&times;</span>
+            <h3 id="review-product-name">Ulas Produk</h3>
+            <div id="review-list">
+                <p>Belum ada ulasan untuk produk ini.</p>
+            </div>
+            <form id="review-form">
+                <h4>Tulis Ulasan Anda</h4>
+                <div class="form-group">
+                    <label for="review-rating">Rating</label>
+                    <div class="rating-stars" id="review-rating">
+                        <span class="star" data-rating="1">&#9733;</span>
+                        <span class="star" data-rating="2">&#9733;</span>
+                        <span class="star" data-rating="3">&#9733;</span>
+                        <span class="star" data-rating="4">&#9733;</span>
+                        <span class="star" data-rating="5">&#9733;</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-author">Nama</label>
+                    <input type="text" id="review-author" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Ulasan</label>
+                    <textarea id="review-text" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-secondary">Kirim Ulasan</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pratama-code.github.io/pawon-Fizura/sitemap.xml
